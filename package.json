@@ -102,7 +102,7 @@
     "chokidar": "^3.6.0",
     "eslint": "^9.3.0",
     "gh-changelogen": "^0.2.8",
-    "happy-dom": "^14.12.0",
+    "happy-dom": "^21.0.4",
     "jiti": "^1.21.6",
     "lint-staged": "^15.2.5",
     "nuxt": "^3.13.0",
