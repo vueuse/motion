@@ -94,7 +94,7 @@
     "@antfu/eslint-config": "^2.19.1",
     "@nuxt/kit": "^3.13.0",
     "@nuxt/module-builder": "^0.8.3",
-    "@nuxt/schema": "^3.13.0",
+    "@nuxt/schema": "^4.6.4",
     "@vitest/coverage-v8": "^1.6.0",
     "@vue/test-utils": "^2.4.6",
     "bumpp": "^9.5.2",
