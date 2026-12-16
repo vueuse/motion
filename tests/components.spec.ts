@@ -50,6 +50,32 @@ describe.each([
     expect(el.style.transform).toEqual('translateZ(0px)')
   })
 
+  it('does not animate intermediate values when duration is zero', async () => {
+    const onComplete = useCompletionFn()
+    const values: number[] = []
+    const wrapper = mount(TestComponent, {
+      props: {
+        initial: { opacity: 0 },
+        enter: {
+          opacity: 1,
+          transition: {
+            type: 'keyframes',
+            duration: 250,
+            onComplete,
+            onUpdate: (value: number) => values.push(value),
+          },
+        },
+        duration: 0,
+      },
+    })
+
+    await waitForMockCalls(onComplete)
+
+    expect(values.some(value => value > 0 && value < 1)).toBe(false)
+    expect((wrapper.element as HTMLDivElement).style.opacity).toBe('1')
+    wrapper.unmount()
+  })
+
   it('visibility variants', async () => {
     const onComplete = useCompletionFn()
 
