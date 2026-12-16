@@ -30,7 +30,7 @@ export function resolveVariants<T extends string>(node: VNode<any, HTMLElement |
 
     // Loop on directive prop keys, add them to the local variantsRef if defined
     for (let key of directivePropsKeys) {
-      if (!target || !target[key])
+      if (!target[key] && target[key] !== 0)
         continue
 
       if (isTransitionKey(key) && typeof target[key] === 'number') {
