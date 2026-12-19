@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.0.4",
-    "vite": "5.2.12",
+    "vite": "6.4.6",
     "vite-ssg": "latest"
   }
 }
