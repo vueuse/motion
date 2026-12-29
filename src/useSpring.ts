@@ -8,7 +8,7 @@ export type UseSpringOptions = Partial<Spring> & {
   target?: MaybeRef<PermissiveTarget>
 }
 
-export function useSpring(values: Partial<PermissiveMotionProperties>, spring?: UseSpringOptions): SpringControls {
+export function useSpring(values: MotionProperties | Partial<PermissiveMotionProperties>, spring?: UseSpringOptions): SpringControls {
   const { stop, get } = useMotionValues()
 
   return {
@@ -17,7 +17,7 @@ export function useSpring(values: Partial<PermissiveMotionProperties>, spring?: 
     set: (properties: MotionProperties) =>
       Promise.all(
         Object.entries(properties).map(([key, value]) => {
-          const motionValue = get(key, values[key], values)
+          const motionValue = get(key, Reflect.get(values, key), values)
 
           return motionValue.start((onComplete?: () => void) => {
             const options = {
